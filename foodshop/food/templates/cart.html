@@ -1,87 +1,63 @@
 {% extends 'base.html' %}
-{% load static %}
 {% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h1 class="text-4xl font-extrabold mb-8 border-b border-slate-800 pb-6 tracking-tight">Your <span class="text-primary">Cart</span></h1>
 
-<link rel="stylesheet" href="{% static '/css/cat.css' %}">
-<main>
-        <h2>Cart</h2>
-
-        <table>
-            <thead>
-
-                <tr>
-
-                    <th>#</th>
-                    <th>Name</th>
-                    <th>price</th>
-                    <th>Image</th>
-                    <th>quantity</th>
-                    <th>Total Price</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-            {% for i in fid %}
-
-                <tr>
-                    <td>{{ i.id }}</td>
-                    <td>{{ i.name }}</td>
-                    <td>₹{{ i.price }}</td>
-                    <td><img src="{{i.image.url}}" height="200px" width="200px"></td>
-                    <td>
-                        <form method="post" action="/quantity/{{i.id}}/">
-                            {% csrf_token %}
-                        <div>
-                            <input type="number"  class="quantity" name="quantity" value="{{ i.quantity }}" min="1" max="30">
-                        </div>
-                        </form>
-                    </td>
-                    <td>₹{{ i.total_price }}</td>
-
-                    <td><a href="/remove/{{i.id}}" class="btn btn-danger">Remove</a></td>
-                </tr>
-            {% endfor %}
-            </tbody>
-        </table>
-
-
-        <div class="discount">
-
-            <div class="codes">
-
-            <h3>Discount Codes</h3>
-
-            <input type="text" placeholder="Enter your coupon code">
-                <button class="bttn">Apply Coupon</button>
-
-                <div class="continue">
-                    <a href="/read/" class="btn btn-success">Continue Shopping</a>
+    {% if items %}
+    <div class="bg-slate-800/20 border border-slate-700/40 rounded-3xl p-6 md:p-8 mb-8 backdrop-blur-sm">
+        <ul class="divide-y divide-slate-700/40">
+            {% for item in items %}
+            <li class="py-6 flex flex-col md:flex-row md:items-center justify-between gap-6 group">
+                <div class="flex items-center gap-6 flex-1">
+                    <div class="w-24 h-24 rounded-2xl overflow-hidden bg-slate-800 flex-shrink-0 border border-slate-700/50">
+                        {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}" class="w-full h-full object-cover">
+                        {% endif %}
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-100 group-hover:text-white transition-colors">{{ item.product.name }}</h3>
+                        <p class="text-primary font-semibold mt-1 tracking-wide">₹{{ item.product.price }}</p>
+                    </div>
                 </div>
+                
+                <div class="flex items-center gap-6">
+                    <form action="{% url \'quantity\'  item.id  %}" method="POST" class="flex items-center bg-slate-900/80 rounded-xl border border-slate-700/50 p-1 hover:border-slate-600 transition-colors">
+                        {% csrf_token %}
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="0" class="w-16 bg-transparent text-center font-bold focus:outline-none focus:ring-0 text-white">
+                        <button type="submit" class="text-xs bg-slate-800 hover:bg-primary text-white font-bold px-3 py-2 rounded-lg transition-colors">Update</button>
+                    </form>
+                    
+                    <div class="text-right w-24">
+                        <p class="font-extrabold text-xl text-white">₹{{ item.total_price }}</p>
+                    </div>
 
+                    <a href="{% url \'remove\'  item.id  %}" class="text-slate-500 hover:text-red-400 p-2 rounded-full hover:bg-red-400/10 transition-colors" title="Remove">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    </a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        
+        <div class="mt-8 pt-8 border-t border-slate-700/50 flex flex-col md:flex-row justify-between items-center gap-6 bg-slate-900/30 -mx-6 -mb-6 md:-mx-8 md:-mb-8 p-6 md:p-8 rounded-b-3xl">
+            <div>
+                <p class="text-slate-400 text-sm font-medium tracking-wide uppercase mb-1">Total Amount</p>
+                <p class="text-4xl font-extrabold text-white tracking-tight">₹{{ total }}</p>
             </div>
-
-
-
-
+            <a href="{% url 'checkout' %}" class="w-full md:w-auto px-10 py-4 bg-primary hover:bg-orange-600 text-white rounded-2xl font-bold text-lg shadow-lg shadow-orange-500/20 transition-all hover:-translate-y-1 text-center border border-white/10">
+                Proceed to Checkout
+            </a>
         </div>
-
-
-
-        <div class="cart-total">
-            <h3>Cart Total</h3>
-            <p>Subtotal:- ₹{{ total }}</p>
-            <p>Discount: </p>
-            <p>Total:- ₹{{ amount }} </p>
-
+    </div>
+    {% else %}
+    <div class="text-center py-32 bg-slate-800/10 rounded-[3rem] border border-slate-800 border-dashed">
+        <div class="w-24 h-24 bg-slate-800/50 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg class="w-12 h-12 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
         </div>
-
-        <a href="/checkout/" class="btn btn-success">
-            Proceed to Checkout</a>
-
-
-    </main>
-
-
-
-
+        <h2 class="text-3xl font-bold text-slate-300 mb-4 tracking-tight">Your cart is empty</h2>
+        <p class="text-slate-500 mb-10 text-lg">Looks like you haven't added anything to your cart yet.</p>
+        <a href="{% url 'home' %}" class="px-10 py-4 bg-slate-800 hover:bg-primary text-white rounded-full font-bold transition-all inline-block hover:shadow-lg hover:shadow-orange-500/20">Browse Menu</a>
+    </div>
+    {% endif %}
+</div>
 {% endblock %}

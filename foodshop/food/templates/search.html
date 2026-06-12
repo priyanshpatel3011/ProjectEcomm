@@ -16,7 +16,7 @@
                 <p>{{ i.description }}</p>
                 <p class="price">₹{{ i.price }}</p>
                 <p class="price">{{ i.is_published }}</p>
-                <a href="/buy/{{i.id}}/" class="btn btn-primary" style="background-color: #fc5d35; border-color: orange;">
+                <a href="{% url \'buy\' i.id %}" class="btn btn-primary" style="background-color: #fc5d35; border-color: orange;">
                             Buy
                 </a>
             </div>

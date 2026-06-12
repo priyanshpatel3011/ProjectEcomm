@@ -10,11 +10,11 @@
         <div class="col-12 text-center">
             <ul class="list-inline">
                 <li class="list-inline-item">
-                    <a href="/read/" class="btn rounded-pill" style="background-color: #fc5d35; border-color: #fc5d35; color: white;">All</a>
+                    <a href="{% url 'read' %}" class="btn rounded-pill" style="background-color: #fc5d35; border-color: #fc5d35; color: white;">All</a>
                 </li>
                 {% for i in categories %}
                 <li class="list-inline-item">
-                    <a href="/show/{{i.id}}/" class="btn btn-outline-secondary rounded-pill" style="color: #fc5d35; border-color: #fc5d35;">{{i.cat_name}}</a>
+                    <a href="{% url \'show\' i.id %}" class="btn btn-outline-secondary rounded-pill" style="color: #fc5d35; border-color: #fc5d35;">{{i.cat_name}}</a>
                 </li>
                 {% endfor %}
             </ul>
@@ -31,7 +31,7 @@
                 {% for i in pro %}
                 <div class="col ">
                     <div class="card" style="width: 18rem; margin-top: 20px;">
-                        <a href="/buy/{{i.id}}">
+                        <a href="{% url \'buy\' i.id %}">
                             <img src="{{i.image.url}}" class="card-img-top" alt="{{i.name}}" style="height: 145px; display: block;">
                             {{i.cat_name}}
                         </a>
@@ -39,7 +39,7 @@
                             <h5 class="card-title">{{i.name}}</h5>
                             <p class="card-text" style="font-size: 13px;">{{i.description}}</p>
                             <p class="card-text">₹{{i.price}}</p>
-                            <a href="/buy/{{i.id}}/" class="btn btn-primary" style="background-color: #fc5d35; border-color: orange;">
+                            <a href="{% url \'buy\' i.id %}" class="btn btn-primary" style="background-color: #fc5d35; border-color: orange;">
                                 Buy
                             </a>
                         </div>

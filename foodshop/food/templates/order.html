@@ -1,40 +1,55 @@
 {% extends 'base.html' %}
-{% load static %}
 {% block content %}
-<link rel="stylesheet" href="{% static '/css/order.css' %}">
-<table class="table">
-  <h1>Order History</h1>
-  <thead>
-    <tr>
-      <th scope="col">sr.no</th>
-      <th scope="col">username</th>
-      <th scope="col">name</th>
-      <th scope="col">email</th>
-      <th scope="col">numbers</th>
-      <th scope="col">address</th>
-      <th scope="col">total_amount</th>
-      <th scope="col">payment_method</th>
-      <th scope="col">status</th>
-      <th scope="col">razorpay_order_id</th>
-    </tr>
-  </thead>
-  <tbody>
-   {% for i in o %}
-    <tr>
-      <td>{{forloop.counter}}</td>
-      <td>{{i.user}}</td>
-      <td>{{i.name}}</td>
-      <td>{{i.email}}</td>
-      <td>{{i.numbers}}</td>
-      <td>{{i.address}}</td>
-      <td>{{i.total_amount}}</td>
-      <td>{{i.payment_method}}</td>
-      <td>{{i.status}}</td>
-      <td>{{i.razorpay_order_id}}</td>
-    </tr>
-   {% endfor %}
-  </tbody>
-</table>
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h1 class="text-4xl font-extrabold mb-8 border-b border-slate-800 pb-4">Order <span class="text-primary">History</span></h1>
 
-
+    {% if orders %}
+        <div class="space-y-6">
+        {% for order in orders %}
+            <div class="bg-slate-800/30 border border-slate-700/50 rounded-3xl overflow-hidden shadow-lg backdrop-blur-sm">
+                <div class="bg-slate-900/60 px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-700/50 gap-4">
+                    <div>
+                        <p class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">Order Placed</p>
+                        <p class="font-semibold text-slate-200">{{ order.created_at|date:"M d, Y h:i A" }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">Total Amount</p>
+                        <p class="font-bold text-xl text-white">₹{{ order.total_amount }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">Status</p>
+                        <span class="px-4 py-1.5 text-xs font-bold rounded-full inline-block
+                            {% if order.status == 'PENDING' %}bg-yellow-500/10 text-yellow-500 border border-yellow-500/20
+                            {% else %}bg-green-500/10 text-green-400 border border-green-500/20{% endif %}">
+                            {{ order.status }}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="px-8 py-6">
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Items in this order</h4>
+                    <ul class="space-y-3">
+                        {% for item in order.items.all %}
+                        <li class="flex justify-between items-center bg-slate-900/30 p-4 rounded-xl border border-slate-700/30">
+                            <div class="flex items-center gap-4">
+                                <span class="bg-slate-800 px-2.5 py-1 rounded-md text-xs font-bold text-primary">{{ item.quantity }}x</span>
+                                <span class="font-medium text-slate-300">{{ item.product_name }}</span>
+                            </div>
+                            <span class="text-white font-bold">₹{{ item.price }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-24 bg-slate-800/10 rounded-[3rem] border border-slate-800 border-dashed">
+            <svg class="w-24 h-24 mx-auto text-slate-600 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+            <h2 class="text-2xl font-bold text-slate-300 mb-4">No orders yet</h2>
+            <p class="text-slate-500 mb-8">You haven't placed any orders. Time to treat yourself!</p>
+            <a href="{% url 'home' %}" class="px-8 py-3 bg-primary hover:bg-orange-600 text-white rounded-full font-bold transition-colors inline-block">Order Now</a>
+        </div>
+    {% endif %}
+</div>
 {% endblock %}

@@ -1,120 +1,139 @@
 {% extends 'base.html' %}
-{% load static %}
 {% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h1 class="text-4xl font-extrabold mb-10 border-b border-slate-800 pb-6 tracking-tight">Secure <span class="text-primary">Checkout</span></h1>
 
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-7 space-y-8">
+            <div class="bg-slate-800/20 border border-slate-700/40 rounded-3xl p-8 backdrop-blur-sm">
+                <h2 class="text-2xl font-bold mb-8 text-white">Delivery Details</h2>
+                
+                {% if is_razorpay_checkout %}
+                    <div class="text-center py-16">
+                        <div class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-primary mx-auto mb-8"></div>
+                        <h3 class="text-2xl font-bold text-white mb-3">Connecting to Gateway...</h3>
+                        <p class="text-slate-400">Please do not refresh or close this page.</p>
+                        
+                        <form action="{% url 'order' %}" method="POST" id="razorpay-form" class="hidden">
+                            {% csrf_token %}
+                            <script src="https://checkout.razorpay.com/v1/checkout.js"
+                                    data-key="{{ razorpay_key }}"
+                                    data-amount="{{ total_amount|add:'00' }}"
+                                    data-currency="{{ currency }}"
+                                    data-order_id="{{ order_id }}"
+                                    data-buttontext="Pay Now"
+                                    data-name="Premium Eats"
+                                    data-description="Order Payment"
+                                    data-theme.color="#f97316">
+                            </script>
+                        </form>
+                        <script>
+                            window.onload = function() {
+                                setTimeout(() => {
+                                    document.querySelector('.razorpay-payment-button').click();
+                                }, 800);
+                            };
+                        </script>
+                    </div>
+                {% else %}
+                    <form action="{% url 'checkout' %}" method="POST" class="space-y-6">
+                        {% csrf_token %}
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-400 mb-2 tracking-wide uppercase">Full Name</label>
+                                <input type="text" name="name" required value="{{ user.first_name }} {{ user.last_name }}" class="w-full bg-slate-900/80 border border-slate-700/50 rounded-xl px-4 py-3.5 text-white focus:ring-1 focus:ring-primary focus:border-primary focus:outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-400 mb-2 tracking-wide uppercase">Email Address</label>
+                                <input type="email" name="email" required value="{{ user.email }}" class="w-full bg-slate-900/80 border border-slate-700/50 rounded-xl px-4 py-3.5 text-white focus:ring-1 focus:ring-primary focus:border-primary focus:outline-none transition-all">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-400 mb-2 tracking-wide uppercase">Phone Number</label>
+                            <input type="text" name="number" required class="w-full bg-slate-900/80 border border-slate-700/50 rounded-xl px-4 py-3.5 text-white focus:ring-1 focus:ring-primary focus:border-primary focus:outline-none transition-all">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-400 mb-2 tracking-wide uppercase">Delivery Address</label>
+                            <textarea name="address" required rows="3" class="w-full bg-slate-900/80 border border-slate-700/50 rounded-xl px-4 py-3.5 text-white focus:ring-1 focus:ring-primary focus:border-primary focus:outline-none transition-all resize-none"></textarea>
+                        </div>
+                        
+                        <div class="pt-8 mt-8 border-t border-slate-700/50">
+                            <h3 class="text-xl font-bold mb-6 text-white">Payment Method</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <label class="relative flex cursor-pointer rounded-2xl border border-slate-700/50 bg-slate-900/50 p-5 hover:border-primary/50 focus:outline-none transition-colors group">
+                                    <input type="radio" name="payment_method" value="COD" class="sr-only" checked>
+                                    <div class="flex w-full items-center justify-between">
+                                        <div class="flex items-center gap-4">
+                                            <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 group-hover:text-primary transition-colors">
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-white text-base">Cash on Delivery</p>
+                                                <p class="text-slate-400 text-sm mt-0.5">Pay when you receive</p>
+                                            </div>
+                                        </div>
+                                        <div class="h-6 w-6 rounded-full border-2 border-primary flex items-center justify-center">
+                                            <div class="h-3 w-3 rounded-full bg-primary indicator"></div>
+                                        </div>
+                                    </div>
+                                </label>
 
-<link rel="stylesheet" href="{% static '/css/checkout.css' %}">
+                                <label class="relative flex cursor-pointer rounded-2xl border border-slate-700/50 bg-slate-900/50 p-5 hover:border-primary/50 focus:outline-none transition-colors group">
+                                    <input type="radio" name="payment_method" value="razorpay" class="sr-only">
+                                    <div class="flex w-full items-center justify-between">
+                                        <div class="flex items-center gap-4">
+                                            <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 group-hover:text-primary transition-colors">
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-white text-base">Online Payment</p>
+                                                <p class="text-slate-400 text-sm mt-0.5">Cards, UPI, Wallets</p>
+                                            </div>
+                                        </div>
+                                        <div class="h-6 w-6 rounded-full border-2 border-slate-600 flex items-center justify-center">
+                                            <div class="h-3 w-3 rounded-full bg-transparent indicator"></div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <style>
+                                input[type="radio"]:checked + div .indicator { background-color: #f97316; }
+                                input[type="radio"]:not(:checked) + div .indicator { background-color: transparent; }
+                                input[type="radio"]:checked + div { border-color: #f97316; }
+                                input[type="radio"]:checked + div > div:last-child { border-color: #f97316; }
+                            </style>
+                        </div>
 
-
-<form method="post" enctype="multipart/form-data" id="payment_form">
-  {% csrf_token %}
-
-  <div class="checkout-container">
-
-            <div class="billing-form">
-                <h3>Billing Address</h3>
-
-                <label>Name</label>
-                <input type="text" name="name" placeholder="Enter your name">
-
-                <label>Email Address</label>
-                <input type="email" name="email" placeholder="Enter your email">
-
-                <label>Address</label>
-                <input type="text" name="address" placeholder="Enter your address">
-
-                <label>Contact Number</label>
-                <input type="text" name="number" placeholder="Enter your contact number">
-
-                <div class="form-check">
-                    <input class="form-check-input" type="radio" name="payment_method"  value="COD">
-                    <label class="form-check-label" for="cod">Cash On Delivery</label>
-                </div>
-
-                 <div class="form-check">
-                    <input class="form-check-input" type="radio" name="payment_method"  value="razorpay">
-                    <label class="form-check-label" for="razorpay">Razor Pay</label>
-                </div>
-
-                <button class="submit-btn" type="submit">Submit Order</button>
-            </div>
-
-
-
-
-
-            <div class="price-summary">
-                <h3>Item</h3>
-
-                <div class="price-details">
-                    <p>Subtotal <span>{{ total_amount }}</span></p>
-                    <p class="total">Total <span>{{ total_amount }}</span></p>
-                </div>
-
-
+                        <button type="submit" class="w-full py-5 mt-10 bg-primary hover:bg-orange-600 text-white rounded-2xl font-bold text-xl shadow-lg shadow-orange-500/20 transition-all hover:-translate-y-1">
+                            Place Order (₹{{ total_amount }})
+                        </button>
+                    </form>
+                {% endif %}
             </div>
         </div>
-
-</form>
-
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const paymentForm = document.getElementById('payment_form');
-        const errorsDiv = document.getElementById('errors');
-        const totalAmount = "{{ total_amount }}" * 100; // Convert to paise and handle undefined values
-
-        paymentForm.addEventListener('submit', function(e) {
-            e.preventDefault(); // Prevent default form submission
-
-            // Get selected payment method
-            const selectedPaymentMethod = document.querySelector('input[name="payment_method"]:checked');
-
-            if (!selectedPaymentMethod) {
-                errorsDiv.textContent = "Please select a payment method.";
-                return;
-            }
-
-            const paymentMethod = selectedPaymentMethod.value;
-
-            if (paymentMethod === 'razorpay') { // Ensure this matches your input value
-                const options = {
-                    key: "rzp_test_bilBagOBVTi4lE", // Replace with your actual Razorpay key
-                    amount: totalAmount, // Amount in paise
-                    currency: "INR",
-                    name: "Your Company Name",
-                    description: "Order Payment",
-                    handler: function(response) {
-                        alert('Payment successful! Payment ID: ' + response.razorpay_payment_id);
-
-                        // Add Razorpay Payment ID to the form and submit
-                        const paymentInput = document.createElement("input");
-                        paymentInput.type = "hidden";
-                        paymentInput.name = "razorpay_payment_id";
-                        paymentInput.value = response.razorpay_payment_id;
-                        paymentForm.appendChild(paymentInput);
-
-                        paymentForm.submit(); // Submit the form with the Razorpay payment ID
-                    },
-                    prefill: {
-                        name: "{{ request.user }}",
-                        email: "{{ request.user.email }}",
-                        contact: "{{ request.user.profile.phone|default:'' }}" // Handle missing phone
-                    },
-                    theme: {
-                        color: "#3399cc"
-                    }
-                };
-
-                const rzp = new Razorpay(options);
-                rzp.open();
-            } else {
-                // Proceed with cash on delivery (COD)
-                paymentForm.submit();
-            }
-        });
-    });
-</script>
-
-
+        
+        <div class="lg:col-span-5">
+            <div class="bg-slate-800/30 rounded-3xl p-8 border border-slate-700/40 sticky top-32 backdrop-blur-sm">
+                <h2 class="text-xl font-bold mb-6 text-white border-b border-slate-700/50 pb-4">Order Summary</h2>
+                <ul class="space-y-5 mb-8 max-h-[400px] overflow-y-auto pr-2">
+                    {% for item in items %}
+                    <li class="flex justify-between items-center text-base">
+                        <div class="flex items-center gap-4">
+                            <span class="bg-slate-900/80 border border-slate-700/50 w-8 h-8 rounded-lg flex items-center justify-center font-bold text-primary text-sm shadow-inner">{{ item.quantity }}x</span>
+                            <span class="text-slate-200 font-medium">{{ item.product.name }}</span>
+                        </div>
+                        <span class="font-bold text-white">₹{{ item.total_price }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <div class="bg-slate-900/50 rounded-2xl p-6 border border-slate-700/30 flex justify-between items-center">
+                    <span class="text-slate-400 font-medium">Total to pay</span>
+                    <span class="text-3xl font-extrabold text-white tracking-tight">₹{{ total_amount }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

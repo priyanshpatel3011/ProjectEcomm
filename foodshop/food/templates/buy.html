@@ -16,7 +16,7 @@
                 <div class="product-description">{{i.description}}</div>
             </div>
             <div class="price">{{i.price}}</div>
-            <a class="btn" href="/cart/{{i.id}}" role="button" style="width: 15%;">Add to cart</a>
+            <a class="btn" href="{% url \'cart\' i.id %}" role="button" style="width: 15%;">Add to cart</a>
 
         </div>
     </div>

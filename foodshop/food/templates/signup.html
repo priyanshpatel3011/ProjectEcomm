@@ -1,48 +1,38 @@
 {% extends 'base.html' %}
-{% load static %}
 {% block content %}
-
-<link rel="stylesheet" href="{% static '/css/singup.css' %}">
-
-<div class="signup">
-
-    <h2>Sign Up</h2>
-
-    <div class="sign">
-
-    <form action="/signup/" method="POST" onsubmit="signup">
-
-        {% csrf_token %}
-
-
-
-        <div class="name-inputs">
-            <input type="text" id="fname" name="fname" placeholder="firstname" required>
-            <input type="text" id="lname" name="lname" placeholder="lastname" required>
+<div class="min-h-[70vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8 bg-slate-800/30 p-10 rounded-[2.5rem] border border-slate-700/40 backdrop-blur-sm shadow-2xl">
+        <div>
+            <h2 class="text-center text-4xl font-extrabold tracking-tight text-white mb-2">
+                Join the club
+            </h2>
+            <p class="mt-2 text-center text-sm text-slate-400 font-medium">
+                Create an account to order premium food instantly
+            </p>
         </div>
+        <form class="mt-8 space-y-6" action="{% url 'signup' %}" method="POST">
+            {% csrf_token %}
+            <div class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <input name="fname" type="text" required class="appearance-none relative block w-full px-5 py-4 border border-slate-700/50 bg-slate-900/60 placeholder-slate-500 text-white rounded-2xl focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm transition-all" placeholder="First Name">
+                    <input name="lname" type="text" required class="appearance-none relative block w-full px-5 py-4 border border-slate-700/50 bg-slate-900/60 placeholder-slate-500 text-white rounded-2xl focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm transition-all" placeholder="Last Name">
+                </div>
+                <input name="username" type="text" required class="appearance-none relative block w-full px-5 py-4 border border-slate-700/50 bg-slate-900/60 placeholder-slate-500 text-white rounded-2xl focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm transition-all" placeholder="Username">
+                <input name="email" type="email" required class="appearance-none relative block w-full px-5 py-4 border border-slate-700/50 bg-slate-900/60 placeholder-slate-500 text-white rounded-2xl focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm transition-all" placeholder="Email Address">
+                <input name="pass1" type="password" required class="appearance-none relative block w-full px-5 py-4 border border-slate-700/50 bg-slate-900/60 placeholder-slate-500 text-white rounded-2xl focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm transition-all" placeholder="Password">
+                <input name="pass2" type="password" required class="appearance-none relative block w-full px-5 py-4 border border-slate-700/50 bg-slate-900/60 placeholder-slate-500 text-white rounded-2xl focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm transition-all" placeholder="Confirm Password">
+            </div>
 
-
-
-
-        <div class="name-inputs">
-            <input type="text" id="username" name="username" placeholder="username" required>
-            <input type="email" id="email" name="email" placeholder="Email" required>
-        </div>
-
-        <div class="name-inputs">
-        <input type="password" id="pass1" name="pass1" placeholder="Password" required>
-        <input type="password" id="pass2" name="pass2" placeholder="Confirm Password" required>
-        </div>
-
-        <button type="submit">sing up</button>
-
-    </form>
+            <div>
+                <button type="submit" class="group relative w-full flex justify-center py-4 px-4 border border-transparent text-sm font-bold rounded-2xl text-white bg-primary hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-slate-900 transition-all shadow-lg shadow-orange-500/20">
+                    Create Account
+                </button>
+            </div>
+            
+            <div class="text-center mt-6">
+                <p class="text-slate-400 text-sm">Already have an account? <a href="{% url 'login' %}" class="text-primary font-bold hover:underline">Sign in</a></p>
+            </div>
+        </form>
     </div>
-
-    <div class="login-link">
-        Already have an account? <a href="/login">Login</a>
-    </div>
-
 </div>
-
-{% endblock  %}
+{% endblock %}
