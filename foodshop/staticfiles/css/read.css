@@ -1,0 +1,19 @@
+.btn{
+	width: 100%;
+	float: left;
+	text-align: center;
+}
+
+.btn1{
+	  border: 1px solid black;
+    padding: 8px 28px;
+    margin-top: 60px;
+    border-radius: 20px;
+    color: black;
+    background-color: white;
+}
+
+.btn button:hover{
+	background-color: #2dc997;
+
+}

@@ -1,0 +1,95 @@
+.signup {
+  width: 80%; /* Adjusted width */
+  margin: 50px auto;
+  padding: 30px; /* Increased padding */
+  border: none; /* Removed border */
+  border-radius: 8px;
+  background-color: #303841; /* Darker background */
+  color: white;
+  font-family: sans-serif;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* More pronounced shadow */
+}
+
+.signup h2 {
+  text-align: center;
+  margin-bottom: 25px; /* Increased margin */
+  color: #eeeeee; /* Lighter heading color */
+}
+
+.name-inputs {  /* Styles for the container */
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  justify-content:center;
+}
+
+.name-inputs input[type="text"] { /* Styles ONLY for first/last name inputs */
+  width: calc(50% - 11px); /* Or calc(50% - 5px) if no border */
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: #4b5563;
+  color: #e2e8f0;
+  box-sizing: border-box;
+}
+
+.sign input[type="text"],
+.sign input[type="email"],
+.sign input[type="password"] {
+  width:40%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: none; /* Removed border */
+  border-radius: 5px;
+  background-color: #4b5563; /* Darker input background */
+  color: #e2e8f0; /* Lighter input text */
+  box-sizing: border-box;
+}
+
+.sign input[type="text"]:focus,
+.sign input[type="email"]:focus,
+.sign input[type="password"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #6366f1; /* Purple focus ring */
+}
+
+.signup button {
+  width: 100%; /* Make the button take full width */
+  padding: 12px; /* Slightly increased padding for better touch area */
+  background-color: #16a385; /* Teal button */
+  color: white;
+  border: none;
+  border-radius: 8px; /* Slightly larger border radius */
+  cursor: pointer;
+  font-weight: 600; /* Slightly less bold font */
+  font-size: 1rem; /* Adjust font size if needed */
+  transition: background-color 0.3s, transform 0.2s; /* Add transform for hover effect */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
+}
+
+.signup button:hover {
+  background-color: #14856b; /* Darker teal on hover */
+  transform: translateY(-2px); /* Move up slightly on hover */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15); /* Increase shadow on hover */
+}
+
+.signup button:active {
+  transform: translateY(0); /* Reset transform when clicked */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Reset shadow when clicked */
+}
+
+
+.login-link {
+  text-align: center;
+  margin-top: 20px; /* Increased margin */
+  color: #9ca3af; /* Lighter text color */
+}
+
+.login-link a {
+  color: #6366f1; /* Purple link */
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static '/css/buy.css'%}">
+<h3>Shopping Cart</h3>
+{% for i in pro %}
+
+    <div class="container">
+
+        <div class="product">
+
+            <img src="{{i.image.url}}" alt="Product 1">
+            <div class="product-details">
+                <div class="product-name">{{i.cat}}</div>
+                <div class="product-description">{{i.description}}</div>
+            </div>
+            <div class="price">{{i.price}}</div>
+            <a class="btn" href="/cart/{{i.id}}" role="button" style="width: 15%;">Add to cart</a>
+
+        </div>
+    </div>
+{% endfor %}
+
+{% endblock %}

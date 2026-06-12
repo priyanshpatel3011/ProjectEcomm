@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/search.css' %}">
+
+<h2>Search Results</h2>
+
+{% if p %}
+    <div class="card-container">
+    {% for i in p %}
+        <div class="card">
+            <img src="{{ i.image.url }}" alt="{{ i.name }}">
+            <div class="card-content">
+                <h2>{{ i.name }}</h2>
+                <p>{{ i.description }}</p>
+                <p class="price">₹{{ i.price }}</p>
+                <p class="price">{{ i.is_published }}</p>
+                <a href="/buy/{{i.id}}/" class="btn btn-primary" style="background-color: #fc5d35; border-color: orange;">
+                            Buy
+                </a>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+{% else %}
+<div class="no-results" style="text-align: center;">
+        <img src="{% static 'images/face.png' %}" alt="No Products Found" style="width:20%;">
+        <h3>No Products Found</h3>
+        <p>Your search did not match any products. <br> Please try again.</p>
+    </div>
+<!--<h1> No product found! </h1>-->
+{% endif %}
+
+{% endblock %}

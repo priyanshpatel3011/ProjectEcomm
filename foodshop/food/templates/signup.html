@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static '/css/singup.css' %}">
+
+<div class="signup">
+
+    <h2>Sign Up</h2>
+
+    <div class="sign">
+
+    <form action="/signup/" method="POST" onsubmit="signup">
+
+        {% csrf_token %}
+
+
+
+        <div class="name-inputs">
+            <input type="text" id="fname" name="fname" placeholder="firstname" required>
+            <input type="text" id="lname" name="lname" placeholder="lastname" required>
+        </div>
+
+
+
+
+        <div class="name-inputs">
+            <input type="text" id="username" name="username" placeholder="username" required>
+            <input type="email" id="email" name="email" placeholder="Email" required>
+        </div>
+
+        <div class="name-inputs">
+        <input type="password" id="pass1" name="pass1" placeholder="Password" required>
+        <input type="password" id="pass2" name="pass2" placeholder="Confirm Password" required>
+        </div>
+
+        <button type="submit">sing up</button>
+
+    </form>
+    </div>
+
+    <div class="login-link">
+        Already have an account? <a href="/login">Login</a>
+    </div>
+
+</div>
+
+{% endblock  %}

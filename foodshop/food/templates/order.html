@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static '/css/order.css' %}">
+<table class="table">
+  <h1>Order History</h1>
+  <thead>
+    <tr>
+      <th scope="col">sr.no</th>
+      <th scope="col">username</th>
+      <th scope="col">name</th>
+      <th scope="col">email</th>
+      <th scope="col">numbers</th>
+      <th scope="col">address</th>
+      <th scope="col">total_amount</th>
+      <th scope="col">payment_method</th>
+      <th scope="col">status</th>
+      <th scope="col">razorpay_order_id</th>
+    </tr>
+  </thead>
+  <tbody>
+   {% for i in o %}
+    <tr>
+      <td>{{forloop.counter}}</td>
+      <td>{{i.user}}</td>
+      <td>{{i.name}}</td>
+      <td>{{i.email}}</td>
+      <td>{{i.numbers}}</td>
+      <td>{{i.address}}</td>
+      <td>{{i.total_amount}}</td>
+      <td>{{i.payment_method}}</td>
+      <td>{{i.status}}</td>
+      <td>{{i.razorpay_order_id}}</td>
+    </tr>
+   {% endfor %}
+  </tbody>
+</table>
+
+
+{% endblock %}

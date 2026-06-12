@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+<link rel="stylesheet" href="{% static '/css/checkout.css' %}">
+
+
+<form method="post" enctype="multipart/form-data" id="payment_form">
+  {% csrf_token %}
+
+  <div class="checkout-container">
+
+            <div class="billing-form">
+                <h3>Billing Address</h3>
+
+                <label>Name</label>
+                <input type="text" name="name" placeholder="Enter your name">
+
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="Enter your email">
+
+                <label>Address</label>
+                <input type="text" name="address" placeholder="Enter your address">
+
+                <label>Contact Number</label>
+                <input type="text" name="number" placeholder="Enter your contact number">
+
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="payment_method"  value="COD">
+                    <label class="form-check-label" for="cod">Cash On Delivery</label>
+                </div>
+
+                 <div class="form-check">
+                    <input class="form-check-input" type="radio" name="payment_method"  value="razorpay">
+                    <label class="form-check-label" for="razorpay">Razor Pay</label>
+                </div>
+
+                <button class="submit-btn" type="submit">Submit Order</button>
+            </div>
+
+
+
+
+
+            <div class="price-summary">
+                <h3>Item</h3>
+
+                <div class="price-details">
+                    <p>Subtotal <span>{{ total_amount }}</span></p>
+                    <p class="total">Total <span>{{ total_amount }}</span></p>
+                </div>
+
+
+            </div>
+        </div>
+
+</form>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const paymentForm = document.getElementById('payment_form');
+        const errorsDiv = document.getElementById('errors');
+        const totalAmount = "{{ total_amount }}" * 100; // Convert to paise and handle undefined values
+
+        paymentForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent default form submission
+
+            // Get selected payment method
+            const selectedPaymentMethod = document.querySelector('input[name="payment_method"]:checked');
+
+            if (!selectedPaymentMethod) {
+                errorsDiv.textContent = "Please select a payment method.";
+                return;
+            }
+
+            const paymentMethod = selectedPaymentMethod.value;
+
+            if (paymentMethod === 'razorpay') { // Ensure this matches your input value
+                const options = {
+                    key: "rzp_test_bilBagOBVTi4lE", // Replace with your actual Razorpay key
+                    amount: totalAmount, // Amount in paise
+                    currency: "INR",
+                    name: "Your Company Name",
+                    description: "Order Payment",
+                    handler: function(response) {
+                        alert('Payment successful! Payment ID: ' + response.razorpay_payment_id);
+
+                        // Add Razorpay Payment ID to the form and submit
+                        const paymentInput = document.createElement("input");
+                        paymentInput.type = "hidden";
+                        paymentInput.name = "razorpay_payment_id";
+                        paymentInput.value = response.razorpay_payment_id;
+                        paymentForm.appendChild(paymentInput);
+
+                        paymentForm.submit(); // Submit the form with the Razorpay payment ID
+                    },
+                    prefill: {
+                        name: "{{ request.user }}",
+                        email: "{{ request.user.email }}",
+                        contact: "{{ request.user.profile.phone|default:'' }}" // Handle missing phone
+                    },
+                    theme: {
+                        color: "#3399cc"
+                    }
+                };
+
+                const rzp = new Razorpay(options);
+                rzp.open();
+            } else {
+                // Proceed with cash on delivery (COD)
+                paymentForm.submit();
+            }
+        });
+    });
+</script>
+
+
+{% endblock %}

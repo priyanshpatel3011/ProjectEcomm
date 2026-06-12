@@ -1,0 +1,66 @@
+h1 {
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.table {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+}
+
+.table thead th {
+    background-color: #fc5d35;
+    padding: 10px;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+
+
+.table tbody td {
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+
+.table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+
+.table tbody tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+/* Make the table responsive */
+@media screen and (max-width: 768px) {
+    .table {
+        width: 100%;
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table tbody tr {
+        display: block;
+        margin-bottom: 10px;
+        border: 1px solid #ddd;
+    }
+
+    .table tbody td {
+        display: block;
+        text-align: right;
+        position: relative;
+        padding-left: 50%;
+    }
+
+    .table tbody td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        font-weight: bold;
+        text-align: left;
+    }
+}

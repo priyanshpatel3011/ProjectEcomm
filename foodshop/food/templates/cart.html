@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static '/css/cat.css' %}">
+<main>
+        <h2>Cart</h2>
+
+        <table>
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>price</th>
+                    <th>Image</th>
+                    <th>quantity</th>
+                    <th>Total Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for i in fid %}
+
+                <tr>
+                    <td>{{ i.id }}</td>
+                    <td>{{ i.name }}</td>
+                    <td>₹{{ i.price }}</td>
+                    <td><img src="{{i.image.url}}" height="200px" width="200px"></td>
+                    <td>
+                        <form method="post" action="/quantity/{{i.id}}/">
+                            {% csrf_token %}
+                        <div>
+                            <input type="number"  class="quantity" name="quantity" value="{{ i.quantity }}" min="1" max="30">
+                        </div>
+                        </form>
+                    </td>
+                    <td>₹{{ i.total_price }}</td>
+
+                    <td><a href="/remove/{{i.id}}" class="btn btn-danger">Remove</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+
+        <div class="discount">
+
+            <div class="codes">
+
+            <h3>Discount Codes</h3>
+
+            <input type="text" placeholder="Enter your coupon code">
+                <button class="bttn">Apply Coupon</button>
+
+                <div class="continue">
+                    <a href="/read/" class="btn btn-success">Continue Shopping</a>
+                </div>
+
+            </div>
+
+
+
+
+        </div>
+
+
+
+        <div class="cart-total">
+            <h3>Cart Total</h3>
+            <p>Subtotal:- ₹{{ total }}</p>
+            <p>Discount: </p>
+            <p>Total:- ₹{{ amount }} </p>
+
+        </div>
+
+        <a href="/checkout/" class="btn btn-success">
+            Proceed to Checkout</a>
+
+
+    </main>
+
+
+
+
+{% endblock %}
